@@ -1,4 +1,4 @@
-Welcome to the NX300 Wiki!
+Welcome to the NX Camera Wiki!
 
 The NX300 software:
 * [[WiFi information|WiFiInfo]] - Core networking.
@@ -7,6 +7,7 @@ The NX300 software:
 * [[Tizen]] - Core linux (Tizen).
 * [[Key Bindings|KeyBindings]] - Keys, Touchscreen, and Automation.
 * [[Samsung's Binary|BinaryBlob]] - The proprietary binary.
+* [[Samsung's Browser|WebBrowser]] - The browser used to access/login into online services.
 * [[Compiling]] - How to compile new software for the camera.
 * [[Generating Firmware|GenerateFirmware]] - How to create a new firmware binary.
 
