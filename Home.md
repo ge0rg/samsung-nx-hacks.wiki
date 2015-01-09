@@ -1,13 +1,16 @@
 Welcome to the NX300 Wiki!
 
 The NX300 software:
-* [[WiFi information|WiFiInfo]] - Anything networking related.
+* [[WiFi information|WiFiInfo]] - Core networking.
+* [[SOAP]] - The SOAP server.
 * [[GUI]] - X, Enlightenment, and other graphical things.
+* [[Tizen]] - Core linux (Tizen).
 * [[Key Bindings|KeyBindings]] - Keys, Touchscreen, and Automation.
 * [[Samsung's Binary|BinaryBlob]] - The proprietary binary.
 
 The NX300 hardware:
-* [[Specifications]] - All hardware info.
+* [[Camera Specifications|CameraSpecs]] - Hardware info for the camera.
+* [[Lens Specifications|LensSpecs]] - Hardware info for the lenses.
 
 Existing Hacks:
 TBD: move list from readme.
