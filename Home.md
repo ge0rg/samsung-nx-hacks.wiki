@@ -7,6 +7,8 @@ The NX300 software:
 * [[Tizen]] - Core linux (Tizen).
 * [[Key Bindings|KeyBindings]] - Keys, Touchscreen, and Automation.
 * [[Samsung's Binary|BinaryBlob]] - The proprietary binary.
+* [[Compiling]] - How to compile new software for the camera.
+* [[Generating Firmware|GenerateFirmware]] - How to create a new firmware binary.
 
 The NX300 hardware:
 * [[Camera Specifications|CameraSpecs]] - Hardware info for the camera.
