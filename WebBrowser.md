@@ -39,3 +39,7 @@ It looks like the browser expects the arguments `__AUL_MIME_TYPE__ = mime`, `mod
     web-browser __AUL_MIME_TYPE__ mime mode-dial 7 wifi-key popup url https://op-co.de/
 
 As can be seen, the web browser supports the file:// protocol, so it can be used to display local HTML files, photos from the SD card, etc.
+
+Note: The "mode-dial" needs to match the current dial setting, otherwise the browser doesn't load.  Values are 0 (Auto) through 7 (Wi-Fi).
+
+Note: The file:// protocol works with static files, but NOT with named pipes.  However, named pipes could be used by a script to interact with the user.  Once the user clicks a link to a named pipe, a shell script can kill the browser and react to the input.  Thus, the web browser may be the best built-in customizable UI available.
