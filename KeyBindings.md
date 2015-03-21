@@ -84,3 +84,8 @@ Screen size is 480x800 pixels, as can be determined by running `xdpyinfo  | grep
 For example, this will click the typical "Back" button that appears in bottom left:
 
     st key touch click 5 5
+
+Click in bottom right
+
+    st key touch click 5 795
+
