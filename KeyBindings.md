@@ -40,7 +40,7 @@ The camera has a built-in tool for pressing keys.  This can be used by scripts f
 
 Usage: 
 
-st key [push/release/click] [command] 
+    st key [push/release/click] [command] 
 
 where [command] is: 
 * up
@@ -64,7 +64,7 @@ where [command] is:
 
 Note: To automate the shutter, make sure to "push s1", "click s2", "release s1".
 
-st key jog [command] 
+    st key jog [command] 
 
 where [command] is:
 * cw - clockwise turn
@@ -74,6 +74,12 @@ st key mode [command]
 
 This is intended to set the mode dial.  However, changing the mode doesn't seem to work.	
 
-st key touch [push/release/click] [x] [y]
+# Injecting Touchscreen Events
+
+    st key touch [push/release/click] [x] [y]
 
 This automated touchscreen events.  Note that the screen is sideways, such that x0,y0 is on the bottom left.
+
+For example, this will click the typical "Back" button that appears in bottom left:
+
+    st key touch [push/release/click] [x] [y]
