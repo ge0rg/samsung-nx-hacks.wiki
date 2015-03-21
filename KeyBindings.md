@@ -82,4 +82,4 @@ This automated touchscreen events.  Note that the screen is sideways, such that 
 
 For example, this will click the typical "Back" button that appears in bottom left:
 
-    st key touch [push/release/click] [x] [y]
+    st key touch click 5 5
