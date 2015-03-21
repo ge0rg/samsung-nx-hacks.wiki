@@ -79,6 +79,7 @@ This is intended to set the mode dial.  However, changing the mode doesn't seem 
     st key touch [push/release/click] [x] [y]
 
 This automated touchscreen events.  Note that the screen is sideways, such that x0,y0 is on the bottom left.
+Screen size is 480x800 pixels, as can be determined by running `xdpyinfo  | grep 'dimensions:'`
 
 For example, this will click the typical "Back" button that appears in bottom left:
 
