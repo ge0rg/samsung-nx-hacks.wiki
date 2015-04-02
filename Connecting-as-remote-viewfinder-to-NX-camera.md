@@ -52,6 +52,10 @@ First command in chain would be discovery/pairing.
 
 On that command, if your platform is not known to a camera, it asks for pairing on screen. Later that command is used for camera to identify your platform as known and provide services like viewfinder.
 
+***
+[Camera info] (https://github.com/ge0rg/samsung-nx-hacks/blob/master/smp_2_.xml)
+***
+
 Then we are requesting remote control feature using SOAP request, which is actually POST request with XML payload containing command.
 
     POST /smp_4_ HTTP/1.0
