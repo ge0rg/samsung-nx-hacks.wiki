@@ -15,5 +15,9 @@ The NX300 hardware:
 * [[Camera Specifications|CameraSpecs]] - Hardware info for the camera.
 * [[Lens Specifications|LensSpecs]] - Hardware info for the lenses.
 
+The NX3000 (and possibly other new smart cameras) software:
+* [[Connecting as remote viewfinder to NX camera|Connecting as remote viewfinder to NX camera]]
+* [[What's known about livestream on NX camera|What's known about livestream on NX camera]]
+
 Existing Hacks:
 TBD: move list from readme.
