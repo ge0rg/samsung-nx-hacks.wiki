@@ -1,5 +1,3 @@
-# NX2000 Hardware Data #
-
 ## CPU ##
 DRIMe IV -- ARMv7 processor w/ NEON support (see [ostkind's CPU dump](https://op-co.de/blog/posts/rooting_the_nx300/#comment-3476567f386e5ee0d5116e14ad28f6e0))
 
