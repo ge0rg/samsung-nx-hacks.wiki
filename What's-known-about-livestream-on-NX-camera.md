@@ -43,3 +43,8 @@ Also that comman may be implemented into ffmpeg calls by accessing AVFormatConte
          avFmtCtx->max_analyze_duration = 5000;
 
 As a result, getting camera to stream something to the PC (for example) could be one ffmpeg implementation away.
+
+***
+Eskymak: I was able to access live stream on my NX1000 just by connection with ffplay using cloned MAC of before paired device and camera stayed in waiting for remote viewer app and stream was running. Unforunately, it did not jumped to remove viewer state and stream ended after while, as unsuccesful pairing. Once, but really just once,  I was able to establish long stream with combination of Smart camera app (it probably sent remote viewer request) but then I was able to take over this stream to ffplay. I have bridged two wifi networks together, one is connected to camera, other is accessible for android phone with Smart camera app and debian pc in between.
+
+For me personaly, would be helpfull to know, how to exactly sent those http/raw/socket or whatever request.
