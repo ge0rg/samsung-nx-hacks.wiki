@@ -35,9 +35,9 @@ Redefining zeros in positions 2,3,6 of avih header (counting from 'avih') and 11
 As you probably know, there is a powerful codec pack named ffmpeg. It does know about both problems and effortlessly solves them.  
 There is a special debugging tool from ffmpeg package - ffplay that could livestream from the camera feed, execute it with the following command after camera gone to livestream:
 
-	ffplay -analyzeperiod 5000 http://192.168.107.1:7679/livestream.avi
+	ffplay -analyzeduration 5000 http://192.168.107.1:7679/livestream.avi
 
-where "-analyzeperiod 5000" effectively provides delay-free streaming.
+where "-analyzeduration 5000" effectively provides delay-free streaming.
 Also that comman may be implemented into ffmpeg calls by accessing AVFormatContext property:
 
          avFmtCtx->max_analyze_duration = 5000;
