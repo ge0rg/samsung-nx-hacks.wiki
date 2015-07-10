@@ -48,3 +48,9 @@ As a result, getting camera to stream something to the PC (for example) could be
 Eskymak: I was able to access live stream on my NX1000 just by connection with ffplay using cloned MAC of before paired device and camera stayed in waiting for remote viewer app and stream was running. Unforunately, it did not jumped to remove viewer state and stream ended after while, as unsuccesful pairing. Once, but really just once,  I was able to establish long stream with combination of Smart camera app (it probably sent remote viewer request) but then I was able to take over this stream to ffplay. I have bridged two wifi networks together, one is connected to camera, other is accessible for android phone with Smart camera app and debian pc in between.
 
 For me personaly, would be helpfull to know, how to exactly sent those http/raw/socket or whatever request.
+***
+Answered by Nikolas-LFDesigns:
+Wiki is not a forum, it would be helpful if you re-shape your request as a contribution to the wiki after reading this. Especially we're curious about your man-in-the-middle approach in details (would be useful to use PC as wireshark proxy monitoring Smart Camera activity in realtime instead of analyzing logcat)
+As for your question, I've prepared a separate material: https://github.com/ge0rg/samsung-nx-hacks/wiki/Connecting-as-remote-viewfinder-to-NX-camera ,  
+hope it helps. Awaiting for new article from you ;)
+For furhter questions look here http://op-co.de/blog/posts/hacking_the_nx300/ 
