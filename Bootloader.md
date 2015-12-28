@@ -31,3 +31,24 @@ Tasks:
  * Usage of `fwinfo` and `rom.txt` files on SD card with flashing instructions
  * Interactive shell over UART
  * ...
+
+## UART Shell
+
+A brave user needs to disassemble the device to find the UART. Or maybe [use the right resistor combination to access it via USB](http://www.accuvant.com/blog/building-a-nexus-4-uart-debug-cable)
+```
+bootloader> 
+Supported bult-in commands:
+help
+boot
+show
+test
+usage: show [cmd]
+       show help
+            display this help screen.
+       show env
+            display environment variables.
+       show image
+            display image informations.
+       show image_raw
+            display image raw informations.
+```
