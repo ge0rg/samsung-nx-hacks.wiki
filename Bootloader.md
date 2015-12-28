@@ -8,7 +8,7 @@ There are two bootloader stages before the actual OS, according to `TIZEN/projec
 
 This wiki page aims to document their tasks.
 
-IPL and PNLBL binaries are built from the same source code directory, using `CONFIG_IPL` and `CONFIG_PNLBL` defines to distinguish functionality. Furthermore, the Makefile references a third loader, `dnloader`, that needs investigation.
+IPL and PNLBL binaries are built from the same source code directory, using `CONFIG_IPL` and `CONFIG_PNLBL` defines to distinguish functionality. Furthermore, the Makefile references a third loader, `dnloader`, that needs investigation. It is probably a "downloader" for the firmware image located on the SD card.
 
 # D4_IPL, Initial Program Load 
 
@@ -28,4 +28,6 @@ The bootloader outputs a short hello and the board version over UART.
 Tasks:
 
  * Flash new firmware updates (`nx300.bin` on SD card)
+ * Usage of `fwinfo` and `rom.txt` files on SD card with flashing instructions
  * Interactive shell over UART
+ * ...
