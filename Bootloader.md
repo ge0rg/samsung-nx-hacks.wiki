@@ -28,4 +28,4 @@ The bootloader outputs a short hello and the board version over UART.
 Tasks:
 
  * Flash new firmware updates (`nx300.bin` on SD card)
- * ...
+ * Interactive shell over UART
