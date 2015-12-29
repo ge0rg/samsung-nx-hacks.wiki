@@ -52,3 +52,7 @@ usage: show [cmd]
        show image_raw
             display image raw informations.
 ```
+
+# dnloader (Probably the actual firmware loader tool)
+
+It seems like PNLBL or the di-camera-app is extracting metadata from a `nx300.bin` file on SD card, and then on bootup a dnloader is launched that performs the actual firmware flashing.
