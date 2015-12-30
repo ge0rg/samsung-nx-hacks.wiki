@@ -23,18 +23,22 @@ According to `strings D4_IPL.bin` it performs the following tasks:
 
 The bootloader outputs a short hello and the board version over UART.
 
-# D4_PNLBL, Nand Bootloader ( Second Stage Loader )
+# D4_PNLBL, NAND Bootloader ( Second Stage Loader )
+
+PNL seems to be either the NAND controller or data layout used by Samsung, background info can be obtained from `drv/nand/PNL.c`.
 
 Tasks:
 
- * Flash new firmware updates (`nx300.bin` on SD card)
+ * Flash new firmware updates (`nx300.bin` on SD card)? (Possibly done by dnloader)
  * Usage of `fwinfo` and `rom.txt` files on SD card with flashing instructions
  * Interactive shell over UART
+ * Boot Linux kernel
  * ...
 
 ## UART Shell
 
 A brave user needs to disassemble the device to find the UART. Or maybe [use the right resistor combination to access it via USB](http://www.accuvant.com/blog/building-a-nexus-4-uart-debug-cable)
+
 ```
 bootloader> 
 Supported bult-in commands:
@@ -42,6 +46,11 @@ help
 boot
 show
 test
+```
+
+Example of the `show` cmd help:
+
+```
 usage: show [cmd]
        show help
             display this help screen.
