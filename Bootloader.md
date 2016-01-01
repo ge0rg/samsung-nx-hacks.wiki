@@ -1,5 +1,7 @@
 # Samsung NX Bootloader
 
+This is an analysis of the bootloader used for Samsung **Galaxy NX**, **NX2000** and **NX300** based on binary and source code analysis.
+
 There are two bootloader stages before the actual OS, according to `TIZEN/project/NX300/packages/bootloader/rom.txt`:
 
 1. D4_IPL, 8KB at offset `0x00000000`
