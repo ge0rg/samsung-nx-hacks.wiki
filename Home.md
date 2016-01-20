@@ -1,6 +1,7 @@
 Welcome to the NX Camera Wiki!
 
 The NX300 software:
+* [[Bootloader]] - Start the OS, perform firmware updates.
 * [[WiFi information|WiFiInfo]] - Core networking.
 * [[SOAP]] - The SOAP server.
 * [[GUI]] - X, Enlightenment, and other graphical things.
