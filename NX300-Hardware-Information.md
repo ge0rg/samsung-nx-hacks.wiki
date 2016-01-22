@@ -12,6 +12,12 @@ DRIMe IV -- ARMv7 processor w/ NEON support: `N6BDXMMB`
 
 4GBit?
 
+## Battery ##
+
+The NX300 has a [8.58Wh Li-Ion battery](http://www.samsung.com/uk/consumer/cameras-and-camcorders/accessories/nx-camera-accessories/ED-BP1130).
+
+The battery level can be obtained from `/sys/class/power_supply/battery/capacity`, the maximum value seems to be around `1670`.
+
 ## Other Hardware ##
 
  * F4216U audio/video controller
