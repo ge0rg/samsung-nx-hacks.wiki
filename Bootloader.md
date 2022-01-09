@@ -10,7 +10,9 @@ There are two bootloader stages before the actual OS, according to `TIZEN/projec
 
 This wiki page aims to document their tasks.
 
-IPL and PNLBL binaries are built from the same source code directory, using `CONFIG_IPL` and `CONFIG_PNLBL` defines to distinguish functionality. Furthermore, the Makefile references a third loader, `dnloader`, that needs investigation. It is probably a "downloader" for the firmware image located on the SD card.
+IPL and PNLBL binaries are built from the same source code directory, using `CONFIG_IPL` and `CONFIG_PNLBL` defines to distinguish functionality. 
+
+Furthermore, the Makefile references a third loader, `dnloader`. It is a "downloader" for the firmware image located on the SD card. It is seems to be used as a recovery method, when flashing a firmware image from SD-card by shorting to contact points on the main board, without a usable display or linux running.
 
 # D4_IPL, Initial Program Load 
 
@@ -66,4 +68,8 @@ usage: show [cmd]
 
 # dnloader (Probably the actual firmware loader tool)
 
-It seems like PNLBL or the di-camera-app is extracting metadata from a `nx300.bin` file on SD card, and then on bootup a dnloader is launched that performs the actual firmware flashing.
+It seems like PNLBL or the di-camera-app is extracting metadata from a `nx300.bin` file on SD card, and then on bootup a dnloader is launched that performs the actual firmware flashing. It can either read a full update package (`nx300.bin`) and flash the necessary parts of it into NAND and boot the Linux, or use the `rom.txt` and flash single files to specific locations.
+
+The dnloader is referenced in the service manual. You'll need the dnloader and an update image as a recovery method. A SD Card of less than 1 GB is recommended (the dnloader can only read FAT32 filesystems). Disassemble the case (be careful, there is a ribbon cable from the main PCB to the display section). Then there are two triangular contact points. Short these out, switch the power of the device on (the LED should switch on), release the contacts. The LED should blink and the flashing should commence.
+
+It's not clear whether a non-writable firmware on the DRIME IV is responsible for this behaviour, or if any of the other two bootloaders loads the dnloader, when these contacts are shorted.
