@@ -3,7 +3,9 @@ The NX series cameras are using Samsung's web services to send pictures via emai
 The camera will attempt the following when you try to send an email:
 
 1. HTTP `GET http://gld.samsungosp.com/` -- this host is a CNAME to a non-existing AWS instance, causing the camera's "hotspot detection" to kick in and launch the browser to http://samsungimaging.com which is an empty 404 page. Redirecting this request and returning HTTP 200 is sufficient to continue the process
-2. HTTP `POST http://www.ospserver.net/social/columbus/email?DUID=123456789033` with the following payload:
+2. HTTP `POST http://www.ospserver.net/social/columbus/email?DUID=123456789033` with the below payload.
+3. The HTTP response for the POST must be 200 for it to "succeed" in the UI.
+
 
 ```http
 POST /social/columbus/email?DUID=123456789033  HTTP/1.0
