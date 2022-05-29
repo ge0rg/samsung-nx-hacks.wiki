@@ -31,8 +31,14 @@ language_sh100_utf8]]></body></email>
 -----------------------------7d93b9550d4a
 content-disposition: form-data; name="binary"; fileName="SAM_4371.JPG"
 content-Type: image/jpeg;
+
+<snip>
+
+-----------------------------7d93b9550d4a
 ```
 
 This is actually rather great. There are no HTTPS certificates to circumvent, all we need is to redirect the DNS (or add manual host entries) and we could easily restore the beloved email service as a community effort!
 
 Now somebody just needs to code it up.
+
+There is a bug in the transmission, after the image there is no epilogue (`----foo--`) but just a boundary (`----foo`), so normal HTTP upload services will not consider this as a valid request.
