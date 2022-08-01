@@ -60,7 +60,7 @@ Header dump of [`DATANXmini.bin` version 1.10](https://www.samsung.com/levant/su
 | ddr                            | `00 b3 3f db 26 02 08 00 d7 31 08 29 01 80 00 7c 8c 07` |
 | epcr                           | `00 00 3c db 00 00 08 30 26 00 f8 38 00 00 00 3c 0c 07` |
 
-Header dump of `RS_M7MU.bin` from Samsung K-Zoom:
+Header dump of `RS_M7MU.bin` from Samsung K-Zoom (this is the firmware file that the Android CPU sends to the M7MU CPU, apparently):
 
 | Field                          | Value |
 |--------------------------------|-------|
