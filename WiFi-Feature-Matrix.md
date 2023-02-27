@@ -11,9 +11,9 @@ Apparently, Samsung went really wild with the different online features they sup
 | NX mini          | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
 
 Specials:
+- NX3000: Home Monitor+
 - NX500: "Pro Suggest Market", sharing from playback mode: Smartphone, PC (Auto-Backup), TV, DMS (DLNA)
 - NX mini: Baby Monitor
-- NX3000: Home Monitor+
 - NX1: Remote Studio
 
 ## Contribution guidelines
