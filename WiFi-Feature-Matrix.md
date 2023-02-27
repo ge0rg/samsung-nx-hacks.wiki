@@ -1,0 +1,23 @@
+Apparently, Samsung went really wild with the different online features they supported. If you have a camera and some time, please document support in here.
+
+
+## Wi-Fi Feature Matrix
+
+| Camera model | MobileLink | [Remote Viewfinder](Remote-Viewfinder) | [PC Auto-Backup](PC-Auto-Backup) | [E-Mail](Email-service) | [Social Networks](Social-Media) | AllShare Play | Quick Transfer / AutoShare | Group Share | Samsung Link |
+|:----------------:|:--:|:---:|:--:|:--:|:--:|:---:|:--:|:--:|:---:|
+| NX300            | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| NX3000           | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+| NX500            | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| NX mini          | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+
+Specials:
+- NX500: "Pro Suggest Market"
+- NX mini: Baby Monitor
+- NX3000: Home Monitor+
+- NX1: Remote Studio
+
+## Contribution guidelines
+
+1. Please only add a new column if the feature is supported by multiple models/generations. Otherwise put it into "Specials"
+2. Add your camera into the existing line if it is from the same generation and a full match on the features.
+3. Feel free to add documentation on the respective protocols / features and link them from the header.
