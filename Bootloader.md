@@ -20,7 +20,7 @@ Source code review pending.
 
 According to `strings D4_IPL.bin` it performs the following tasks:
 
- * boot mode detection (warm start)?
+ * boot mode detection (warm start, RTC timer wakeup)?
  * watchdog init
  * DDR memory initialization
  * PNLBL loading
