@@ -19,9 +19,9 @@ Each firmware file begins with a 64 byte meta header, defined as follows:
 | 4      | 8      | `char[8]` |`version_user` | null-terminated version string like "1.01" |
 | 12     | 16     | `char[16]`|`project_name` | human readable device name, e.g. "NX1" |
 | 28     | 16     | `char[16]`|`version_date` | firmware release, e.g. "NX1GLUANK6" |
-| 44     | 1      | `char`    |`has_pcache`   | boolean flag? |
-| 45     | 4      | `uint32`  |`pcache_offset`| offset to pcache in bin file? |
-| 49     | 15     | `char[15]`|`reserved`     | unused? |
+| 44     | 1      | `char`    |`has_pcache`   | V1: 0/1 bool; V2: number of partition images (usually 9 or 10) |
+| 45     | 4      | `uint32`  |`pcache_offset`| V1: offset to pcache `fw_image_header` in firmware file; V2: ??? |
+| 49     | 15     | `char[15]`|`reserved`     | V1: unused; V2: additional revision string |
 
 It's constructed by the `fw_generator` from a `version.info` file that's part of release planning and is also often bundled into the rootfs.
 
@@ -48,7 +48,7 @@ The firmware meta header is followed by the image header, containing a list of p
 
 On Tizen 1.x devices, there are five image headers with 16 bytes each, on Tizen 2.x it's 10x 24 bytes (luckily, there is no version tag in the meta header!).
 
-The order of the images is hardcoded in `fw_generator`, e.g. as follows for Tizen 1.x:
+The order of the images is hardcoded in `fw_generator`, e.g. as follows for V1:
 
 1. `vImage`
 2. `D4_IPL.bin`
