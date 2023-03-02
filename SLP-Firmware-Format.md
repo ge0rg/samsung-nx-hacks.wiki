@@ -44,9 +44,9 @@ The firmware meta header is followed by the image header, containing a list of p
 | 4      | 4      | `uint32`  | `crc32`       | CRC32 of partition image |
 | 8      | 4      | `uint32`  | `img_offset`  | Offset of partition image in `bin` file |
 | 12     | 4      | `uint32`  | `magic`       | `0x87654321` shifted depending on the partition position |
-| 16     | 8      | `char[8]` | ???           | Only present in Tizen 2.x images, often filled with zeros |
+| 16     | 8      | `char[8]` | ???           | Only V2: often filled with zero bytes, second entry is seven-digit hex (e.g. "3D3BFA3") |
 
-On Tizen 1.x devices, there are five image headers with 16 bytes each, on Tizen 2.x it's 10x 24 bytes (luckily, there is no version tag in the meta header!).
+In V1 files, there are always five image headers with 16 bytes each, in V2 it's 9x or 10x 24 bytes.
 
 The order of the images is hardcoded in `fw_generator`, e.g. as follows for V1:
 
@@ -57,3 +57,7 @@ The order of the images is hardcoded in `fw_generator`, e.g. as follows for V1:
 5. `platform.img` (rootfs)
 
 They can be extracted from the image with dd and re-created using the `fw_generator`.
+
+## Actual data
+
+The actual partitions are concatenated right after the image header.
