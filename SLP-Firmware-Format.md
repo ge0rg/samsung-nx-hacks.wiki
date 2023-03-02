@@ -50,11 +50,11 @@ In V1 files, there are always five image headers with 16 bytes each, in V2 it's 
 
 The order of the images is hardcoded in `fw_generator`, e.g. as follows for V1:
 
-1. `vImage`
-2. `D4_IPL.bin`
-3. `D4_PNLBL.bin`
-4. `uImage`
-5. `platform.img` (rootfs)
+1. `vImage` - Linux image (~6MB)
+2. `D4_IPL.bin` - [Initial Program Load](Booloader)
+3. `D4_PNLBL.bin` - [Second Stage Nand Bootloader](Booloader)
+4. `uImage` - Linux image (~2MB)
+5. `platform.img` - Linux rootfs
 
 They can be extracted from the image with dd and re-created using the `fw_generator`.
 
