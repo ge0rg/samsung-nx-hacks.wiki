@@ -1,13 +1,31 @@
 ## Reverse engineering of SLP firmware files
 
-This is the container format used for Samsung Linux Platform (SLP) on NX300/NX1/Gear360/..., e.g. `nx300.bin`. The firmware file contains a header and multiple partition files.
+This is the container format used for Samsung Linux Platform (SLP) on NX300/NX1/Gear360/..., e.g. `nx300.bin`. The firmware file contains a header and multiple partition files. There are two versions of the firmware header format:
+
+- V1 (DRIMe4, NX300/NX2000/NX30/Galaxy NX): 5 hardcoded partitions (with optional `pcache.list`)
+- V2 (DRIMe5, NX1/NX500/Gear360): 9 or 10 partitions
+
+The information documented here has been implemented into [slp-firmware.py](https://github.com/ge0rg/samsung-nx-hacks/blob/master/tools/slp-firmware.py):
+
+```
+usage: slp-firmware.py [-h] [-p] [-x] [-o DIR] FILE.bin [FILE.bin ...]
+
+positional arguments:
+  FILE.bin              firmware file to analyze / extract
+
+options:
+  -h, --help            show this help message and exit
+  -p, --partitions      print detailed partition information
+  -x, --extract         extract partitions into sub-directory ./FILE/
+  -o DIR, --output DIR  override output directory for partitions
+```
 
 Relevant links:
-- [DIY NX300 firmware](https://sites.google.com/site/nxcryptophotography/diy-firmware)
-- [Gear 360 firmware structure](https://github.com/ultramango/gear360reveng/#firmware-structure)
+- V1 format: [DIY NX300 firmware](https://sites.google.com/site/nxcryptophotography/diy-firmware)
+- V2 format: [Gear 360 firmware structure](https://github.com/ultramango/gear360reveng/#firmware-structure)
 
 Additional data from:
-- reverse engineering `fw_generator` (thanks Samsung for shipping debug symbols!)
+- reverse engineering of NX300 and Galaxy NX (V1) `fw_generator` (thanks Samsung for shipping debug symbols!)
 
 ## Firmware Meta Header `fwfile_meta`
 
@@ -48,15 +66,33 @@ The firmware meta header is followed by the image header, containing a list of p
 
 In V1 files, there are always five image headers with 16 bytes each, in V2 it's 9x or 10x 24 bytes.
 
+## V1 Partitions
+
 The order of the images is hardcoded in `fw_generator`, e.g. as follows for V1:
 
-1. `vImage` - Linux image (~6MB)
-2. `D4_IPL.bin` - [Initial Program Load](Booloader)
-3. `D4_PNLBL.bin` - [Second Stage Nand Bootloader](Booloader)
-4. `uImage` - Linux image (~2MB)
-5. `platform.img` - Linux rootfs
+0. `vImage` - Linux image for firmware updater (~6MB)
+1. `D4_IPL.bin` - [Initial Program Load](Booloader)
+2. `D4_PNLBL.bin` - [Second Stage Nand Bootloader](Booloader)
+3. `uImage` - Linux image for normal boot (~2MB)
+4. `platform.img` - Linux rootfs
 
 They can be extracted from the image with dd and re-created using the `fw_generator`.
+
+## V2 Partitions
+
+There is currently no known documentation of the partition ordering, but from NX1 firmware 1.01 the following results are analyzed:
+
+0. `vImage` - Linux image for firmware updater (~6MB)
+1. "DRIMe5 bootloader" - seems to be combined IPL & PNLBL as opposed to [DRIMe4](Bootloader)
+2. `uImage` - Linux image for normal boot (~4MB)
+3. "T-Kernel Version 2.01.03" - [TRON image for Cortex-A7 core](https://www.dpreview.com/forums/post/56744721)? (~10MB)
+4. `rootfs` - ext4 image of the Linux rootfs (730MB)
+5. 54KB [Intel HEX](https://en.wikipedia.org/wiki/Intel_HEX) dump of something
+6. `opt` - ext4 image for /opt (100MB)
+7. library cache? (28KB)
+8. `swap` - Linux swap partition for software suspend (100MB)
+
+Starting with 1.21, the NX1 firmware adds another Linux kernel(!) and uses LZO compression for the filesystems.
 
 ## Actual data
 
