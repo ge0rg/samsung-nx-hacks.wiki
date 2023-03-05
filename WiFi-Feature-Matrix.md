@@ -6,6 +6,7 @@ Apparently, Samsung went really wild with the different online features they sup
 | Camera model | MobileLink | [Remote Viewfinder](Remote-Viewfinder) | [PC Auto-Backup](PC-Auto-Backup) | [E-Mail](Email-service) | [Social Networks](Social-Media) | AllShare Play | Quick Transfer / AutoShare | Group Share | Samsung Link |
 |:----------------:|:--:|:---:|:--:|:--:|:--:|:---:|:--:|:--:|:---:|
 | NX300            | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| NX300M           | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | NX3000           | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
 | NX500            | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | NX1000 / NX1100  | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ |
