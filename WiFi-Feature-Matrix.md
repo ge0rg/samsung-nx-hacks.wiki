@@ -5,6 +5,7 @@ Apparently, Samsung went really wild with the different online features they sup
 
 | Camera model | MobileLink | [Remote Viewfinder](Remote-Viewfinder) | [PC Auto-Backup](PC-Auto-Backup) | [E-Mail](Email-service) | [Social Networks](Social-Media) | AllShare Play | Quick Transfer / AutoShare | Group Share | Samsung Link |
 |:----------------:|:--:|:---:|:--:|:--:|:--:|:---:|:--:|:--:|:---:|
+| NX30             | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | NX300            | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | NX300M           | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | NX3000           | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
@@ -17,7 +18,7 @@ Specials:
 - NX3000: Home Monitor+
 - NX500: Pro Suggest Market (custom shooting presets), sharing from playback mode: Smartphone, PC (Auto-Backup), TV, DMS (DLNA)
 - NX mini: Baby Monitor
-- NX1: Remote Studio
+- NX1 and NX30: Remote Studio
 
 ## Contribution guidelines
 
