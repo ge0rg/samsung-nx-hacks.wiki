@@ -39,7 +39,7 @@ Each firmware file begins with a 64 byte meta header, defined as follows:
 | 28     | 16     | `char[16]`|`version_date` | firmware release, e.g. "NX1GLUANK6" |
 | 44     | 1      | `char`    |`has_pcache`   | V1: 0/1 bool; V2: `num_image` number of partition images (usually 9 or 10, max: 15) |
 | 45     | 4      | `uint32`  |`pcache_offset`| V1: offset to pcache `fw_image_header` in firmware file; V2: flag "snapshot image included" |
-| 49     | 15     | `char[15]`|`reserved`     | V1: unused; V2: additional revision string |
+| 49     | 15     | `char[15]`|`reserved`     | V1: unused; V2: board version string |
 
 It's constructed by the `fw_generator` from a `version.info` file that's part of release planning and is also often bundled into the rootfs.
 
