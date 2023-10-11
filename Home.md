@@ -1,24 +1,35 @@
-Welcome to the NX Camera Wiki!
+# NX Camera Wiki
 
-The NX300 software:
-* [[Bootloader]] - Start the OS, perform firmware updates.
-* [[WiFi information|WiFiInfo]] - Core networking.
-* [[SOAP]] - The SOAP server.
-* [[GUI]] - X, Enlightenment, and other graphical things.
-* [[Tizen]] - Core linux (Tizen).
-* [[Key Bindings|KeyBindings]] - Keys, Touchscreen, and Automation.
-* [[Samsung's Binary|BinaryBlob]] - The proprietary binary.
+Collection of resources, reverse-engineering knowledge and links related to all Samsung NX models and possible modifications.
+
+## Hardware Information
+
+* [[NX300 Hardware Information]] - DRIMeIV
+* [[NX2000 Hardware Information]] - DRIMeIV
+* [[NX3000 Hardware Information]] - M7MU
+* *TBD more specs*
+
+See also: [Samsung NX Camera Archaeology](https://op-co.de/blog/posts/samsung_nx_archaeology/)
+
+## Firmware Format
+
+* [[SLP Firmware Format]] - used by all Linux-based cameras from NX300 to NX1
+* [[M7MU Firmware Format]] - used by NX3000 and NX mini
+
+## NX300 Reverse Engineering
+
+* [[NX300 Bootloader]] - Start the OS, perform firmware updates
+* [[NX300 KeyBindings]] - Linux driver, key mapping, injection
 * [[Samsung's Browser|WebBrowser]] - The browser used to access/login into online services.
-* [[Compiling]] - How to compile new software for the camera.
-* [[Generating Firmware|GenerateFirmware]] - How to create a new firmware binary.
+* [[NX300M autoexec.sh]] - downgrade to 1.10 required
 
-The NX300 hardware:
-* [[Camera Specifications|CameraSpecs]] - Hardware info for the camera.
-* [[Lens Specifications|LensSpecs]] - Hardware info for the lenses.
+## WiFi Services
 
-The NX3000 (and possibly other new smart cameras) software:
-* [[Connecting as remote viewfinder to NX camera|Connecting as remote viewfinder to NX camera]]
-* [[What's known about livestream on NX camera|What's known about livestream on NX camera]]
+* **[[WiFi Feature Matrix]] - which camera supports which services?**
+* [[Email service]] - sending mails from the camera through (now dead) Samsung HTTP APIs
+* [[PC Auto Backup]] - automatic sync/upload of images from the camera (SOAP, UPnP)
+* [[Remote Viewfinder]] - get a live image from the camera (SOAP, HTTP stream), also [[What's known about livestream on NX camera]]
+* [[Social Media]] - image upload to different social networs through (now dead) Samsung HTTP APIs
 
 Existing Hacks:
 TBD: move list from readme.
