@@ -3,7 +3,7 @@
 The `DATANX3000.bin` file has a 1024 byte header that matches closely the [M7MU firmware header for Samsung K Zoom](https://github.com/Jackeagle/kernel_samsung_exynos5260/blob/73938adda4e5a4dc9aa008c256ea3b340a3789d5/drivers/media/video/exynos/fimc-is/sensor/fimc-is-device-m7mu.h#L477-L493) that was luckily dumped by the Samsung Android team. Looks like the strings are off, but the relevant data fields seem to match. Use this project's [firmware header decoder](https://github.com/ge0rg/samsung-nx-hacks/blob/master/tools/m7mu.py) or write your own.
 
 What's known so far:
-* 1024 byte header includes meta-data, SDRAM and NAND initialization, some pointers
+* 1024 byte header includes meta-data, SDRAM and NAND initialization, some pointers to (file?) sections (some ASCII strings have the high bits set)
 * bootloader code starts at `0x400` in the file, is most probably mapped to `0x40000400` and is uncompressed
 * actual application code seems to start at `0x50000` and uses some sort of run-length-encoded compression or other weirdness that adds two bytes of unknown data every 16 bytes or somesuch.
 * Given the SDRAM and NAND init structures, it is well possible that the firmware image is written to flash 1:1 and directly mapped into the M7MU's address space, where it performs initialization from.
@@ -22,10 +22,10 @@ Header dump of [`DATANXmini.bin` version 1.10](https://www.samsung.com/levant/su
 | nand_data                      | snipped |
 | code_size                      | `0xafee12` (11529746) |
 | offset_code                    | `0x50000` (327680) |
-| version1                       | `b0 b1 ae b1 b0` |
-| log                            | `b2 b0 b1 b5 b0 b1 b1 b6 b2 b1 b1 b9` |
-| version2                       | `c7 cc d5 c1 cf c1 b2` |
-| model                          | `80 80 80 80 ce d8 cd c9 ce c9 80 80 80` |
+| version1                       | "01.10" |
+| log                            | "201501162119" |
+| version2                       | "GLUAOA2" |
+| model                          | "NXMINI" |
 | section_info                   | snipped |
 | pdr                            | "" |
 | ddr                            | `00 b3 3f db 26 02 08 00 d7 31 08 29 01 80 00 7c 8c 07` |
