@@ -1,5 +1,11 @@
 The NX series cameras are using Samsung's web services to send pictures via email over WiFi. The web services [have been discontinued around January 2021](https://www.dpreview.com/forums/post/65083570).
 
+## OSS Implementation
+
+There is a [flask-based reimplementation of the Samsung NX Email Service](https://github.com/ge0rg/samsung-nx-emailservice) that can be self-hosted to send emails from the camera, after redirecting DNS.
+
+## Protocol Analysis (NX300)
+
 The camera will attempt the following when you try to send an email:
 
 1. HTTP `GET http://gld.samsungosp.com/` -- this host is a CNAME to a non-existing AWS instance, causing the camera's "hotspot detection" to kick in and launch the browser to http://samsungimaging.com which is an empty 404 page. Redirecting this request and returning HTTP 200 is sufficient to continue the process
@@ -37,8 +43,5 @@ content-Type: image/jpeg;
 -----------------------------7d93b9550d4a
 ```
 
-This is actually rather great. There are no HTTPS certificates to circumvent, all we need is to redirect the DNS (or add manual host entries) and we could easily restore the beloved email service as a community effort!
-
-Now somebody just needs to code it up.
 
 There is a bug in the transmission, after the image there is no epilogue (`----foo--`) but just a boundary (`----foo`), so normal HTTP upload services will not consider this as a valid request.
