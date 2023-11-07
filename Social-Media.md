@@ -22,3 +22,5 @@ Yes, it's unencrypted. Yes, the XML is invalid.
 The CameraCryptKey is different in each request, all the other fields remain the same. It looks like UserName and Password are encrypted in ECB or some other simple, IV-less mode.
 
 As the service is down, I don't know (yet) the expected response format, so there is no way yet to mimic the service.
+
+There is an accidental header file from `libwifi-sns` in the NX300 source code dump, containing those strings, under `TIZEN/project/NX300/imagedev/usr/include/libwifi-sns/client_predefined.h`, but there is no source code :(
