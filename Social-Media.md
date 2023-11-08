@@ -30,12 +30,11 @@ There is an accidental header file from `libwifi-sns` in the NX300 source code d
 ## Encryption
 
 XML variables:
-- CameraCryptKey
-- UserName
-- Password
-- SessionKey
-- CryptSessionKey
-- ApplicationKey
+- CameraCryptKey (right-aligned hex number, 128 bit): RSA-encrypted `keyspec` (32 bytes binary, not base64-encoded)
+- UserName (url-encoded base64): AES-encrypted(?) username / email
+- Password (url-encoded base64): AES-encrypted(?) password
+- CryptSessionKey (base64-encoded): the unencrypted `keyspec` (Ooops!)
+- ApplicationKey (hex): 24-byte static key that depends on the geographic API endpoint
 
 Internally, libwifi-sns is using AES encryption with a per-session generated AES key (or maybe key + IV? `gWeb.keyspec`, 32 bytes, base64-encoded).
 
