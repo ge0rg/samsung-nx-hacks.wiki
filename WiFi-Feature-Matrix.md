@@ -16,7 +16,7 @@ Apparently, Samsung went really wild with the different online features they sup
 
 Specials:
 - NX3000: Home Monitor+
-- NX500: Pro Suggest Market (custom shooting presets), sharing from playback mode: Smartphone, PC (Auto-Backup), TV, DMS (DLNA)
+- NX500: Pro Suggest Market (custom shooting presets, but using the smartphone app), sharing from playback mode: Smartphone, PC (Auto-Backup), TV, DMS (DLNA)
 - NX mini: Baby Monitor
 - NX1 and NX30: Remote Studio
 
