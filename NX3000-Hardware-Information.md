@@ -14,6 +14,7 @@ The NX3000 (and most probably NX mini) is built around the Fujitsu M7MU SoC, and
 - 2x **[K4B2G1646Q](https://datasheet4u.com/datasheet-pdf/Samsung/K4B2G1646Q/pdf.php?id=903157)** 2Gb Q-die DDR3L SDRAM
 - Atheros **AR6003** WiFi controller (backside)
 - Spansion **ML02G100BHI00** 2Gbit NAND flash (backside)
+- 14-pin debug connector (solderpads at the top of the image), containing UART among others. Samsung part number: 3708-002620
 
 # CPU details
 
