@@ -2,6 +2,8 @@ When uploading images from the NX300 to social media, it will try to talk unencr
 
 ## HTTP API
 
+**Update:** detailed reverse engineering in [Samsung NX 2009 Crypto Fail: Social Media Uploads](https://op-co.de/blog/posts/samsung_nx_cryptofail/).
+
 Example for a Facebook login (don't bother, those credentials are fake) from the NX300:
 
 ```xml
