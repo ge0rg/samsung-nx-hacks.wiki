@@ -32,3 +32,5 @@ The UPNP API is queried by the camera (with User-Agent `Samsung User-Agent DLNAD
 3. [/DMS/ConnectionManager1.xml](https://github.com/ge0rg/samsung-nx-hacks/blob/master/xml/PC-AutoBackup/ConnectionManager1.xml)
 
 Then, the camera issues a long series of API calls to configure the auto-shutdown and to upload all pictures.
+
+There is also a open source Python implementation available: https://github.com/warwickh/pc-autobackup
