@@ -11,7 +11,8 @@ When connecting to WiFi, the camera does two requests:
 1. `GET http://www.ospserver.net/security/sso/initialize/time` - thanks to [a 2012 pastebin](https://pastebin.com/byVGYzbb) we have the response format:
 
     ```xml
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?><initializeResult><currentServerTime>1702983551792</currentServerTime></initializeResult>
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <initializeResult><currentServerTime>1702983551792</currentServerTime></initializeResult>
     ```
 
 2. `GET http://www.ospserver.net/social/columbus/serviceproviders/list?DUID=*snipped*` - this one is unfortunately unknown, and the camera desperately repeats it multiple times before giving up.
