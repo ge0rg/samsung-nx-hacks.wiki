@@ -220,3 +220,18 @@ LifeBridgeWmCommand : end - 101 ( result : ok )
  relay server : 5
 12:05:05.979049  relay server : 5
 ```
+
+If the `time` endpoint is not available, the UART log is slightly different:
+
+```
+15:45:38.886545 WebEventHandler [6]
+15:45:38.889966 WebCheckRelayServer : 2 ( -8 ) 0
+LifeBridgeReply(0x3c8a) 
+LifeBridgeWaitMsg : done
+15:45:38.898486 ui_msg_web_check_relay_server_state : 2
+[...]
+LifeBridgeWmCommand : end - 101 ( result : ok ) 
+ relay server : 2
+15:45:41.429852  relay server : 2
+15:45:41.431507  relay server : 2
+```
