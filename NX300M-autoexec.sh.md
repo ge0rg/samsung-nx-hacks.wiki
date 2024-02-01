@@ -14,3 +14,6 @@ The `start_script()` function was replaced with an empty `return;` statement, an
 
 One way to regain code execution is to downgrade to 1.10. Another way is to replace the `libmisc.so` file in a newer firmware with the one from 1.10.
 A drawback of this method is that the NX300M deactivates it's wifi a short time after the wifi requiering service was used. So a WPA Supplicant File and certain changes to the autoexec.sh are needed.
+A modified 1.15 Firmware can be found here:
+https://github.com/fritzchentastig/NX300M-MFW/releases
+This will contain in the future all the files and that are mentioned before.
