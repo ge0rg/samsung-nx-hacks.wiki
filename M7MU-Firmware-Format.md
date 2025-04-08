@@ -59,6 +59,18 @@ Header dump of `RS_M7MU.bin` from Samsung K-Zoom (this is the firmware file that
 
 The `section_info` is a 25x uint32 array containing the number of sections (typically 7), followed by tuples of section number (1..7) and respective section size.
 
+| Offset | Size | Section |
+|--------|-----:|---------|
+| 00000400 |    326656 | boot (implicit) |
+| 00050000 |   5301868 | chunk-01 |
+| 0055e800 |   1726853 | chunk-02 |
+| 00704200 |        16 | chunk-03 |
+| 00704400 |    400660 | chunk-04 |
+| 00766200 |   4098518 | chunk-05 |
+| 00b4ec00 |        16 | chunk-06 |
+| 00b4ee00 |        16 | chunk-07 |
+| 00b4f000 | 123152628 | SF_RESOURCE (implicit) |
+
 The first section begins at `offset_code`, and the following sections are 512-byte aligned. In total, the sum of section sizes is approximately 3 kilobytes smaller than `code_size`, however with the alignment and padding, the sections actually need more space.
 
 The sections are compressed using an unknown method.
