@@ -1,5 +1,7 @@
 # M7MU / Milbeaut MB86S22A (NX3000 / NX mini / K-Zoom)
 
+## Firmware header
+
 The `DATANX3000.bin` file has a 1024 byte header that matches closely the [M7MU firmware header for Samsung K Zoom](https://github.com/Jackeagle/kernel_samsung_exynos5260/blob/73938adda4e5a4dc9aa008c256ea3b340a3789d5/drivers/media/video/exynos/fimc-is/sensor/fimc-is-device-m7mu.h#L477-L493) that was luckily dumped by the Samsung Android team. Looks like the strings are off, but the relevant data fields seem to match. Use this project's [firmware header decoder](https://github.com/ge0rg/samsung-nx-hacks/blob/master/tools/m7mu.py) or write your own.
 
 What's known so far:
@@ -53,3 +55,33 @@ Header dump of `RS_M7MU.bin` from Samsung K-Zoom (this is the firmware file that
 | ddr                            | `00 12 3f db 17 00 08 00 17 10 08 29 00 00 00 3c ac 07` |
 | epcr                           | `10 00 3c db 00 00 08 30 26 00 f8 38 00 00 00 3c 0c 07` |
 
+## Section info
+
+The `section_info` is a 25x uint32 array containing the number of sections (typically 7), followed by tuples of section number (1..7) and respective section size.
+
+The first section begins at `offset_code`, and the following sections are 512-byte aligned. In total, the sum of section sizes is approximately 3 kilobytes smaller than `code_size`, however with the alignment and padding, the sections actually need more space.
+
+The sections are compressed using an unknown method.
+
+## SF_RESOURCE
+
+At the next 2KB boundary after the sections, there is a `SF_RESOURCE` filesystem. It begins with a 32 bytes header containing the magic string "SF_RESOURCE", a version number, and the number of files (e.g. 0xa3):
+
+```
+00000000: 5346 5f52 4553 4f55 5243 4500 0000 0000  SF_RESOURCE.....
+00000010: 3031 2e30 a300 0000 0000 0000 0000 0000  01.0............ 
+```
+
+After that, there is a 64 byte block for each file metadata, with the filename, offset and size:
+
+```
+00000020: 4e58 4d49 4e49 2e48 4558 0000 0000 0000  NXMINI.HEX......
+00000030: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000040: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000050: 0000 0000 0000 0000 0000 0000 0c92 0000  ................
+00000060: 6364 2e69 736f 0000 0000 0000 0000 0000  cd.iso..........
+00000070: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000080: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000090: 0000 0000 0000 0000 00c0 0000 00f8 0600  ................
+...
+```
