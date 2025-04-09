@@ -77,7 +77,7 @@ The sections are compressed using an unknown method.
 
 ## SF_RESOURCE
 
-At the next 2KB boundary after the sections, there is a `SF_RESOURCE` filesystem. It begins with a 32 bytes header containing the magic string "SF_RESOURCE", a version number, and the number of files (e.g. 0xa3):
+At the next 2KB boundary after the sections, there is a `SF_RESOURCE` filesystem. It begins with a 32 bytes header containing the magic string "SF_RESOURCE", a version number, and the number of files (e.g. N = 0xa3 = 163 files):
 
 ```
 00000000: 5346 5f52 4553 4f55 5243 4500 0000 0000  SF_RESOURCE.....
@@ -97,3 +97,8 @@ After that, there is a 64 byte block for each file metadata, with the filename, 
 00000090: 0000 0000 0000 0000 00c0 0000 00f8 0600  ................
 ...
 ```
+
+The offsets are relative to the end of the header (32+N*64 bytes). Listed files:
+
+ - NXMINI.HEX at offset=0 with size=37388
+ - cd.iso at offset=49152 with size=456704 (matching an actual ISO-9660 fs in the SF_RESOURCE block at position 49152 + 32 + 163*64 = 59616)
