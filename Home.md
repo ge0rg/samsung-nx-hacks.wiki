@@ -15,6 +15,7 @@ See also: [Samsung NX Camera Archaeology](https://op-co.de/blog/posts/samsung_nx
 
 * [[SLP Firmware Format]] - used by all Linux-based cameras from NX300 to NX1
 * [[M7MU Firmware Format]] - used by NX3000 and NX mini
+* [[SF_RESOURCE]] - resource filesystem used by NX3000 and NX mini and some WBxxxF models
 
 ## NX300 Reverse Engineering
 
