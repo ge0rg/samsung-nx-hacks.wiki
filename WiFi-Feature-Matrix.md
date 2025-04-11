@@ -21,6 +21,8 @@ Specials:
 - NX1 and NX30: Remote Studio
 
 Services:
+- "MobileLink" and "Group Share" create a WiFi AP and requires the "Samsung SMART CAMERA App" to access images
+- "Remote Viewfinder" creates a WiFi AP and requires the "Samsung SMART CAMERA App" to shoot / live-view
 - "Samsung Link" joins a WiFi network and exposes a DLNA service
 
 ## Contribution guidelines
