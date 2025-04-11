@@ -20,6 +20,9 @@ Specials:
 - NX mini: Baby Monitor
 - NX1 and NX30: Remote Studio
 
+Services:
+- "Samsung Link" joins a WiFi network and exposes a DLNA service
+
 ## Contribution guidelines
 
 1. Please only add a new column if the feature is supported by multiple models/generations. Otherwise put it into "Specials"
