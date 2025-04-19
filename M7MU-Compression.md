@@ -95,4 +95,35 @@ Later examples confirm that the length is stored in the lower bits of the first 
 
 What we don't know yet is how many bits are reserved respectively, and if there are any other flags stored in the token. 
 
-The token value `48 b2` with an encoded length of 0 implies that only three bits of the first byte are used for the length. 
+The token value `48 b2` with an encoded length of 0 implies that only three bits of the first byte are used for the length.
+
+## Broken Decoder
+
+There is a preliminary [m7mu-decompress.py](https://gist.github.com/ge0rg/1bb08322682a6ed995860dabeea03e22) tool available that can dump the control structure and attempt at decompressing. It doesn't fully work, this is depressing.
+
+The following will decode 14 blocks from the above compressed stream (ignore the inserted 0x00s due to not having a properly populated window), until "may be distribut", and then break apart:
+
+```
+$ m7mu-decompress.py
+ -O $((0x003d1abc)) chunk-05.bin -o chunk-05.raw -C14 ; xxd chun
+k-05.raw
+00000000: 2066 6f72 2054 6872 6561 6458 0077 7061   for ThreadX.wpa
+00000010: 5f73 7570 706c 0000 006e 7420 7630 2e38  _suppl...nt v0.8
+00000020: 2e78 0a43 6f70 7972 6967 6874 2028 6329  .x.Copyright (c)
+00000030: 2032 0000 002d 3230 3131 2c20 4a6f 756e   2...-2011, Joun
+00000040: 6920 4d61 6c69 6e65 6e20 3c6a 4077 312e  i Malinen <j@w1.
+00000050: 6669 3e20 616e 6420 636f 6e74 7269 6275  fi> and contribu
+00000060: 746f 7273 0054 6869 7320 7072 6f67 7261  tors.This progra
+00000070: 6d20 6973 2066 7265 6520 736f 6674 7761  m is free softwa
+00000080: 7265 2e20 596f 7520 0000 6e20 6469 7374  re. You ..n dist
+00000090: 7269 6275 7465 2069 7420 616e 642f 6f72  ribute it and/or
+000000a0: 206d 6f64 6966 7920 6974 0a75 6e64 6572   modify it.under
+000000b0: 2074 6865 2000 0000 6d73 206f 6620 7468   the ...ms of th
+000000c0: 6520 474e 5520 4765 6e65 7261 6c20 5075  e GNU General Pu
+000000d0: 626c 0000 204c 6963 656e 7365 2076 6572  bl.. License ver
+000000e0: 7300 0000 2032 2e0a 0a41 6c00 0000 6e00  s... 2...Al...n.
+000000f0: 0000 7665 6c79 2c20 7468 6973 2073 6f66  ..vely, this sof
+00000100: 7477 6172 6520 6d61 7920 6265 2064 6973  tware may be dis
+00000110: 7472 6962 7574 4664 2007 6e0c 0a00 0000  tributFd .n.....
+00000120: 0000 4420 0000 0000 0000 005f 2e20 5300  ..D ......._. S.
+```
