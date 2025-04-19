@@ -104,9 +104,94 @@ There is a preliminary [m7mu-decompress.py](https://gist.github.com/ge0rg/1bb083
 The following will decode 14 blocks from the above compressed stream (ignore the inserted 0x00s due to not having a properly populated window), until "may be distribut", and then break apart:
 
 ```
-$ m7mu-decompress.py
- -O $((0x003d1abc)) chunk-05.bin -o chunk-05.raw -C14 ; xxd chun
-k-05.raw
+$ m7mu-decompress.py -d -O $((0x003d1abc)) chunk-05.bin -o chunk-05.raw -C14
+003d1abc: bitmask b'\x00\x00' 0000000000000000
+    literal b' for ThreadX\x00wpa'
+003d1ace: bitmask b'\x02\x00' 0000001000000000
+    literal b'_suppl'
+    token   48b2 = 01001000 10110010 3 at -9b2
+        --> b'\x00\x00\x00'
+    literal b'nt v0.8.x'
+003d1ae1: bitmask b'\x00\x00' 0000000000000000
+    literal b'\nCopyright (c) 2'
+003d1af3: bitmask b'\x80\x00' 1000000000000000
+    token   0035 = 00000000 00110101 3 at -35
+        --> b'\x00\x00\x00'
+    literal b'-2011, Jouni Ma'
+003d1b06: bitmask b'\x00\x00' 0000000000000000
+    literal b'linen <j@w1.fi> '
+003d1b18: bitmask b'\x00\x00' 0000000000000000
+    literal b'and contributors'
+003d1b2a: bitmask b'\x00\x02' 0000000000000010
+    literal b'\x00This program '
+    token   000b = 00000000 00001011 3 at -b
+        --> b'is '
+    literal b'f'
+003d1b3d: bitmask b'\x00\x00' 0000000000000000
+    literal b'ree software. Yo'
+003d1b4f: bitmask b'!\n' 0010000100001010
+    literal b'u '
+    token   0071 = 00000000 01110001 3 at -71
+        --> b'\x00\x00n'
+    literal b' dis'
+    token   0334 = 00000011 00110100 6 at -34
+        --> b'tribut'
+    literal b'e it'
+    token   0146 = 00000001 01000110 4 at -46
+        --> b' and'
+    literal b'/'
+    token   009c = 00000000 10011100 3 at -9c
+        --> b'or '
+    literal b'm'
+003d1b65: bitmask b'\x04\x00' 0000010000000000
+    literal b'odify'
+    token   0011 = 00000000 00010001 3 at -11
+        --> b' it'
+    literal b'\nunder the'
+003d1b78: bitmask b'A\x00' 0100000100000000
+    literal b' '
+    token   502b = 01010000 00101011 3 at -a2b
+        --> b'\x00\x00\x00'
+    literal b'ms of'
+    token   020d = 00000010 00001101 5 at -d
+        --> b' the '
+    literal b'GNU Gene'
+003d1b8c: bitmask b'\x01\x00' 0000000100000000
+    literal b'ral Pub'
+    token   00bc = 00000000 10111100 3 at -bc
+        --> b'l\x00\x00'
+    literal b' License'
+003d1b9f: bitmask b'\x04\x05' 0000010000000101
+    literal b' vers'
+    token   5079 = 01010000 01111001 3 at -a79
+        --> b'\x00\x00\x00'
+    literal b' 2.\n\nAl'
+    token   0036 = 00000000 00110110 3 at -36
+        --> b'\x00\x00\x00'
+    literal b'n'
+    token   5089 = 01010000 10001001 3 at -a89
+        --> b'\x00\x00\x00'
+003d1bb4: bitmask b'\x07\x01' 0000011100000001
+    literal b'vely,'
+    token   003a = 00000000 00111010 3 at -3a
+        --> b' th'
+    token   0088 = 00000000 10001000 3 at -88
+        --> b'is '
+    token   0583 = 00000101 10000011 8 at -83
+        --> b'software'
+    literal b' may be'
+    token   0781 = 00000111 10000001 10 at -81
+        --> b' distribut'
+
+003d1bca: bitmask b'\x01 ' 0000000100100000
+    literal b'Fd \x07n\x0c\n'
+    token   4253 = 01000010 01010011 5 at -853
+        --> b'\x00\x00\x00\x00\x00'
+    literal b'D '
+    token   6c03 = 01101100 00000011 7 at -d03
+        --> b'\x00\x00\x00\x00\x00\x00\x00'
+    literal b'_. S\x00' 
+$ xxd chunk-05.raw
 00000000: 2066 6f72 2054 6872 6561 6458 0077 7061   for ThreadX.wpa
 00000010: 5f73 7570 706c 0000 006e 7420 7630 2e38  _suppl...nt v0.8
 00000020: 2e78 0a43 6f70 7972 6967 6874 2028 6329  .x.Copyright (c)
