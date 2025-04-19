@@ -104,93 +104,95 @@ There is a preliminary [m7mu-decompress.py](https://gist.github.com/ge0rg/1bb083
 The following will decode 14 blocks from the above compressed stream (ignore the inserted 0x00s due to not having a properly populated window), until "may be distribut", and then break apart:
 
 ```
-$ m7mu-decompress.py -d -O $((0x003d1abc)) chunk-05.bin -o chunk-05.raw -C14
-003d1abc: bitmask b'\x00\x00' 0000000000000000
+$ m7mu-decompress.py -d -O $((0x003d1abc)) chunk-05.bin -o chunk-05.raw -C15
+003d1abc: bitmask 0x0000=0000'0000'0000'0000b
     literal b' for ThreadX\x00wpa'
-003d1ace: bitmask b'\x02\x00' 0000001000000000
+003d1ace: bitmask 0x0200=0000'0010'0000'0000b
     literal b'_suppl'
-    token   48b2 = 01001000 10110010 3 at -9b2
+    token   0x48b2=0100'1000'1011'0010b: 3 at -2482
         --> b'\x00\x00\x00'
     literal b'nt v0.8.x'
-003d1ae1: bitmask b'\x00\x00' 0000000000000000
+003d1ae1: bitmask 0x0000=0000'0000'0000'0000b
     literal b'\nCopyright (c) 2'
-003d1af3: bitmask b'\x80\x00' 1000000000000000
-    token   0035 = 00000000 00110101 3 at -35
+003d1af3: bitmask 0x8000=1000'0000'0000'0000b
+    token   0x0035=0000'0000'0011'0101b: 3 at -53
         --> b'\x00\x00\x00'
     literal b'-2011, Jouni Ma'
-003d1b06: bitmask b'\x00\x00' 0000000000000000
+003d1b06: bitmask 0x0000=0000'0000'0000'0000b
     literal b'linen <j@w1.fi> '
-003d1b18: bitmask b'\x00\x00' 0000000000000000
+003d1b18: bitmask 0x0000=0000'0000'0000'0000b
     literal b'and contributors'
-003d1b2a: bitmask b'\x00\x02' 0000000000000010
+003d1b2a: bitmask 0x0002=0000'0000'0000'0010b
     literal b'\x00This program '
-    token   000b = 00000000 00001011 3 at -b
+    token   0x000b=0000'0000'0000'1011b: 3 at -11
         --> b'is '
     literal b'f'
-003d1b3d: bitmask b'\x00\x00' 0000000000000000
+003d1b3d: bitmask 0x0000=0000'0000'0000'0000b
     literal b'ree software. Yo'
-003d1b4f: bitmask b'!\n' 0010000100001010
+003d1b4f: bitmask 0x210a=0010'0001'0000'1010b
     literal b'u '
-    token   0071 = 00000000 01110001 3 at -71
+    token   0x0071=0000'0000'0111'0001b: 3 at -113
         --> b'\x00\x00n'
     literal b' dis'
-    token   0334 = 00000011 00110100 6 at -34
+    token   0x0334=0000'0011'0011'0100b: 6 at -52
         --> b'tribut'
     literal b'e it'
-    token   0146 = 00000001 01000110 4 at -46
+    token   0x0146=0000'0001'0100'0110b: 4 at -70
         --> b' and'
     literal b'/'
-    token   009c = 00000000 10011100 3 at -9c
+    token   0x009c=0000'0000'1001'1100b: 3 at -156
         --> b'or '
     literal b'm'
-003d1b65: bitmask b'\x04\x00' 0000010000000000
+003d1b65: bitmask 0x0400=0000'0100'0000'0000b
     literal b'odify'
-    token   0011 = 00000000 00010001 3 at -11
+    token   0x0011=0000'0000'0001'0001b: 3 at -17
         --> b' it'
     literal b'\nunder the'
-003d1b78: bitmask b'A\x00' 0100000100000000
+003d1b78: bitmask 0x4100=0100'0001'0000'0000b
     literal b' '
-    token   502b = 01010000 00101011 3 at -a2b
+    token   0x502b=0101'0000'0010'1011b: 3 at -2603
         --> b'\x00\x00\x00'
     literal b'ms of'
-    token   020d = 00000010 00001101 5 at -d
+    token   0x020d=0000'0010'0000'1101b: 5 at -13
         --> b' the '
     literal b'GNU Gene'
-003d1b8c: bitmask b'\x01\x00' 0000000100000000
+003d1b8c: bitmask 0x0100=0000'0001'0000'0000b
     literal b'ral Pub'
-    token   00bc = 00000000 10111100 3 at -bc
+    token   0x00bc=0000'0000'1011'1100b: 3 at -188
         --> b'l\x00\x00'
     literal b' License'
-003d1b9f: bitmask b'\x04\x05' 0000010000000101
+003d1b9f: bitmask 0x0405=0000'0100'0000'0101b
     literal b' vers'
-    token   5079 = 01010000 01111001 3 at -a79
+    token   0x5079=0101'0000'0111'1001b: 3 at -2681
         --> b'\x00\x00\x00'
     literal b' 2.\n\nAl'
-    token   0036 = 00000000 00110110 3 at -36
+    token   0x0036=0000'0000'0011'0110b: 3 at -54
         --> b'\x00\x00\x00'
     literal b'n'
-    token   5089 = 01010000 10001001 3 at -a89
+    token   0x5089=0101'0000'1000'1001b: 3 at -2697
         --> b'\x00\x00\x00'
-003d1bb4: bitmask b'\x07\x01' 0000011100000001
+003d1bb4: bitmask 0x0701=0000'0111'0000'0001b
     literal b'vely,'
-    token   003a = 00000000 00111010 3 at -3a
+    token   0x003a=0000'0000'0011'1010b: 3 at -58
         --> b' th'
-    token   0088 = 00000000 10001000 3 at -88
+    token   0x0088=0000'0000'1000'1000b: 3 at -136
         --> b'is '
-    token   0583 = 00000101 10000011 8 at -83
+    token   0x0583=0000'0101'1000'0011b: 8 at -131
         --> b'software'
     literal b' may be'
-    token   0781 = 00000111 10000001 10 at -81
+    token   0x0781=0000'0111'1000'0001b: 10 at -129
         --> b' distribut'
-
-003d1bca: bitmask b'\x01 ' 0000000100100000
-    literal b'Fd \x07n\x0c\n'
-    token   4253 = 01000010 01010011 5 at -853
+003d1bca: bitmask 0x0120=0000'0001'0010'0000b
+    literal b'Fd \x07n\x0c\n' 🤯🤬 the F is incorrect
+    token   0x4253=0100'0010'0101'0011b: 5 at -2131
         --> b'\x00\x00\x00\x00\x00'
     literal b'D '
-    token   6c03 = 01101100 00000011 7 at -d03
+    token   0x6c03=0110'1100'0000'0011b: 7 at -3331
         --> b'\x00\x00\x00\x00\x00\x00\x00'
-    literal b'_. S\x00' 
+    literal b'_. S\x00'
+```
+
+```
 $ xxd chunk-05.raw
 00000000: 2066 6f72 2054 6872 6561 6458 0077 7061   for ThreadX.wpa
 00000010: 5f73 7570 706c 0000 006e 7420 7630 2e38  _suppl...nt v0.8
