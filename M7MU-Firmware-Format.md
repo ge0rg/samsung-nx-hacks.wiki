@@ -73,8 +73,10 @@ The `section_info` is a 25x uint32 array containing the number of sections (typi
 
 The first section begins at `offset_code`, and the following sections are 512-byte aligned. In total, the sum of section sizes is approximately 3 kilobytes smaller than `code_size`, however with the alignment and padding, the sections actually need more space.
 
-The sections are compressed using an unknown method.
+The sections are compressed, see [[M7MU Compression]] for details.
+
+Immediately after the last section (not padded to the next block) there is a two-byte value (a checksum?). Otherwise, the sections are padded with zeroes.
 
 ## SF_RESOURCE
 
-After the sections, the remainder(?) of the firmware is filled by the [[SF_RESOURCE]] section. After that, there are some hundred bytes of zero-padding and a 9-byte value (a checksum of sorts?)
+After the sections, the remainder(?) of the firmware is filled by the [[SF_RESOURCE]] section. After that, there are some hundred bytes of zero-padding and a 9-byte value (another checksum of sorts?)
