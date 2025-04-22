@@ -8,7 +8,7 @@ The individual chunks in the firmware image are compressed, and there is no deco
 
 The compression seems to be a variant of LZSS, similar to [HP printer firmware](https://web.archive.org/web/20201027065356/https://www.jsof-tech.com/unpacking-hp-firmware-updates-part-3/).
 
-## Analysis
+## LZSS Analysis (flags, tokens, literals)
 
 Based on [NX mini firmware](https://nxfiles.nx.tc/files/NXmini/Firmware/) 1.10, extracted with [m7mu.py](https://github.com/ge0rg/samsung-nx-hacks/blob/master/tools/m7mu.py), chunk-05.bin contains a compressed form of the rather long [wpa_supplicant license string](https://w1.fi/cgit/hostap/tree/wpa_supplicant/wpa_supplicant.c?id=9e0749737c39312da005391c13eb715b2e5d5b1c#n52), giving a good opportunity for known plaintext matching:
 
@@ -97,7 +97,7 @@ What we don't know yet is how many bits are reserved respectively, and if there 
 
 The token value `48 b2` with an encoded length of 0 implies that only three bits of the first byte are used for the length.
 
-## Broken Decoder
+## Broken Decoder Version 1 (variable length tokens!)
 
 There is a preliminary [m7mu-decompress.py](https://gist.github.com/ge0rg/1bb08322682a6ed995860dabeea03e22) tool available that can dump the control structure and attempt at decompressing. It doesn't fully work, this is depressing.
 
@@ -214,3 +214,33 @@ $ xxd chunk-05.raw
 00000110: 7472 6962 7574 4664 2007 6e0c 0a00 0000  tributFd .n.....
 00000120: 0000 4420 0000 0000 0000 005f 2e20 5300  ..D ......._. S.
 ```
+
+If we look into the window at the respective offset, the string there is "distribute it", so we could actually copy not just 10 but 11 bytes from the window to the output stream. The byte after the token, which we thought is the beginning of the next flag, is `0x01`. What if this byte is actually an extension of the length field? Let's try it!
+
+```
+003d1bb4: bitmask 0x0701=0000'0111'0000'0001b
+    literal b'vely,'
+    token   0x003a=0000'0000'0011'1010b: 3 at -58
+        --> b' th'
+    token   0x0088=0000'0000'1000'1000b: 3 at -136
+        --> b'is '
+    token   0x0583=0000'0101'1000'0011b: 8 at -131
+        --> b'software'
+    literal b' may be'
+    token   0x078101=0000'0111'1000'0001'0000'0001b: 11 at -129
+        --> b' distribute'
+003d1bcb: bitmask 0x2046=0010'0000'0100'0110b
+    literal b'd '
+    token   0x076e0c=0000'0111'0110'1110'0000'1100b: 22 at -110
+        --> b'under the \x00\x00\x00ms of the'
+    literal b'\nBSD l'
+    token   0x035f=0000'0011'0101'1111b: 6 at -95
+        --> b'icense'
+    literal b'. S'
+    token   0x00c7=0000'0000'1100'0111b: 3 at -199
+        --> b'ee '
+    token   0x30fb=0011'0000'1111'1011b: 3 at -1787
+        --> b'\x00\x00\x00'
+    literal b'D'
+```
+Wow, that checks out!
