@@ -2,14 +2,14 @@
 
 ## Firmware header
 
-The `DATANX3000.bin` file has a 1024 byte header that matches closely the [M7MU firmware header for Samsung K Zoom](https://github.com/Jackeagle/kernel_samsung_exynos5260/blob/73938adda4e5a4dc9aa008c256ea3b340a3789d5/drivers/media/video/exynos/fimc-is/sensor/fimc-is-device-m7mu.h#L477-L493) that was luckily dumped by the Samsung Android team. Looks like the strings are off, but the relevant data fields seem to match. Use this project's [firmware header decoder](https://github.com/ge0rg/samsung-nx-hacks/blob/master/tools/m7mu.py) or write your own.
+The `DATANX3000.bin` file has a 1024 byte header that matches closely the [M7MU firmware header for Samsung K Zoom](https://github.com/Jackeagle/kernel_samsung_exynos5260/blob/73938adda4e5a4dc9aa008c256ea3b340a3789d5/drivers/media/video/exynos/fimc-is/sensor/fimc-is-device-m7mu.h#L477-L493) that was luckily dumped by the Samsung Android team. Version strings have the high bit set, and the relevant data fields seem to match. Use this project's [firmware header decoder](https://github.com/ge0rg/samsung-nx-hacks/blob/master/tools/m7mu.py) or write your own.
 
 What's known so far:
-* 1024 byte header includes meta-data, SDRAM and NAND initialization, some pointers to (file?) sections (some ASCII strings have the high bits set)
-* bootloader code starts at `0x400` in the file, is most probably mapped to `0x40000400` and is uncompressed
-* actual application code seems to start at `0x50000` and uses some sort of run-length-encoded compression or other weirdness that adds two bytes of unknown data every 16 bytes or somesuch.
-* Given the SDRAM and NAND init structures, it is well possible that the firmware image is written to flash 1:1 and directly mapped into the M7MU's address space, where it performs initialization from.
-* It's unclear whether the bootloader uncompresses the application from flash into RAM or whether the firmware is uncompressed when flashing.
+* 1024 byte header includes meta-data, SDRAM and NAND initialization, some pointers to (file?) sections
+* "writer" code starts at `0x400` in the file, is most probably mapped to `0x40000400` and is uncompressed - this is not a boot loader but a firmware flasher apparently
+* actual application code seems to start at `0x50000` and uses a custom LZSS compression: [[M7MU Compression]].
+* Given the SDRAM and NAND init structures, it is well possible that the firmware image is written to flash 1:1 and directly mapped into the M7MU's address space, where the SoC performs initialization from.
+* It's unclear yet which part is responsible for uncompressing the LZSS sections.
 
 Header dump of [`DATANXmini.bin` version 1.10](https://www.samsung.com/levant/support/model/EV-NXF1ZZB1HM3/#downloads):
 
@@ -57,7 +57,7 @@ Header dump of `RS_M7MU.bin` from Samsung K-Zoom (this is the firmware file that
 
 ## Section info
 
-The `section_info` is a 25x uint32 array containing the number of sections (typically 7), followed by tuples of section number (1..7) and respective section size.
+The `section_info` is a 25x uint32 array containing the number of sections (typically 7), followed by tuples of section number (1..7) and respective section size. The two "(implicit)" sections are not listed in `section_info` but instead derived from the header and the overall size of the firmware file:
 
 | Offset | Size | Section |
 |--------|-----:|---------|
@@ -73,7 +73,7 @@ The `section_info` is a 25x uint32 array containing the number of sections (typi
 
 The first section begins at `offset_code`, and the following sections are 512-byte aligned. In total, the sum of section sizes is approximately 3 kilobytes smaller than `code_size`, however with the alignment and padding, the sections actually need more space.
 
-The sections are compressed, see [[M7MU Compression]] for details.
+The sections are compressed (individually?), see [[M7MU Compression]] for details.
 
 Immediately after the last section (not padded to the next block) there is a two-byte value (a checksum?). Otherwise, the sections are padded with zeroes.
 
