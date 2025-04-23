@@ -243,4 +243,6 @@ If we look into the window at the respective offset, the string there is "distri
         --> b'\x00\x00\x00'
     literal b'D'
 ```
-Wow, that checks out!
+Wow, that checks out! So if the token length part is 0x07, then the third byte is also part of the token, and the value is added to the length.
+
+Now it's not clear if 265 is the maximum lookup length or if it can be extended even more (you need 13 bits to allow a full-window lookup), and what semantics are applied. It doesn't make much sense to keep adding 0xff bytes until you've reached the maximum, after all.
