@@ -5,9 +5,9 @@
 The `DATANX3000.bin` file has a 1024 byte header that matches closely the [M7MU firmware header for Samsung K Zoom](https://github.com/Jackeagle/kernel_samsung_exynos5260/blob/73938adda4e5a4dc9aa008c256ea3b340a3789d5/drivers/media/video/exynos/fimc-is/sensor/fimc-is-device-m7mu.h#L477-L493) that was luckily dumped by the Samsung Android team. Version strings have the high bit set, and the relevant data fields seem to match. Use this project's [firmware header decoder](https://github.com/ge0rg/samsung-nx-hacks/blob/master/tools/m7mu.py) or write your own.
 
 What's known so far:
-* 1024 byte header includes meta-data, SDRAM and NAND initialization, some pointers to (file?) sections
-* "writer" code starts at `0x400` in the file, is most probably mapped to `0x40000400` and is uncompressed - this is not a boot loader but a firmware flasher apparently
-* actual application code seems to start at `0x50000` and uses a custom LZSS compression: [[M7MU Compression]].
+* 1024 byte header includes meta-data, SDRAM and NAND initialization, and a table of embedded code sections
+* "writer" code starts at `0x400` in the file, is mapped to `0x40000400` and is uncompressed - this is not a boot loader but a firmware flasher apparently
+* actual application code starts at `0x50000` and has seven sections using a custom LZSS compression: [[M7MU Compression]].
 * Given the SDRAM and NAND init structures, it is well possible that the firmware image is written to flash 1:1 and directly mapped into the M7MU's address space, where the SoC performs initialization from.
 * It's unclear yet which part is responsible for uncompressing the LZSS sections.
 
@@ -28,7 +28,7 @@ Header dump of [`DATANXmini.bin` version 1.10](https://www.samsung.com/levant/su
 | log                            | "201501162119" |
 | version2                       | "GLUAOA2" |
 | model                          | "NXMINI" |
-| section_info                   | snipped |
+| section_info                   | `1:0050e66c 2:001a5985 3:00000010 4:00061d14 5:003e89d6 6:00000010 7:00000010` |
 | pdr                            | "" |
 | ddr                            | `00 b3 3f db 26 02 08 00 d7 31 08 29 01 80 00 7c 8c 07` |
 | epcr                           | `00 00 3c db 00 00 08 30 26 00 f8 38 00 00 00 3c 0c 07` |
@@ -50,7 +50,7 @@ Header dump of `RS_M7MU.bin` from Samsung K-Zoom (this is the firmware file that
 | log                            | "201405289234" |
 | version2                       | "D20FSHE" |
 | model                          | "06DAGCM2" |
-| section_info                   | snipped |
+| section_info                   | `1:001b4b6c 2:0008ba07 3:00050494 4:0025f4bd 5:000ee7e7 6:00000010 7:00000010` |
 | pdr                            | " " |
 | ddr                            | `00 12 3f db 17 00 08 00 17 10 08 29 00 00 00 3c ac 07` |
 | epcr                           | `10 00 3c db 00 00 08 30 26 00 f8 38 00 00 00 3c 0c 07` |
@@ -71,9 +71,9 @@ The `section_info` is a 25x uint32 array containing the number of sections (typi
 | 00b4ee00 |        16 | chunk-07 |
 | 00b4f000 | 123152628 | SF_RESOURCE (implicit) |
 
-The first section begins at `offset_code`, and the following sections are 512-byte aligned. In total, the sum of section sizes is approximately 3 kilobytes smaller than `code_size`, however with the alignment and padding, the sections actually need more space.
+The first section begins at `offset_code`, and the following sections are 512-byte aligned. In total, the sum of section sizes is approximately 3 kilobytes smaller than `code_size`, however with the alignment and padding, the sections actually fill up the `code_size` space.
 
-The sections are compressed (individually?), see [[M7MU Compression]] for details.
+The sections are compressed individually, see [[M7MU Compression]] for details.
 
 Immediately after the last section (not padded to the next block) there is a two-byte value (a checksum?). Otherwise, the sections are padded with zeroes.
 
