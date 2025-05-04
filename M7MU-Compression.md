@@ -1,10 +1,27 @@
-# Chunk compression in M7MU firmware files
+# Section compression in M7MU firmware files
 
 Affected models: NX mini, NX3000, NX3300, Galaxy K Zoom 
 
-## ⚠️ WORK IN PROGRESS ⚠️
+This describes how the individual `chunk-0x.bin` sections in the firmware file are compressed.
 
-The individual chunks in the firmware image are compressed, and there is no decompressor in the boot / writer block, so it's assumed that the chunks are written as-is into flash and decompressed by the (unknown to us) boot loader.
+## Fujitsu RELC
+
+The compression algorithm is a hardware-accelerated invention of Fujitsu, an optional block in their ARM SoCs. Therefore, there is no actual code in the firmware to decompress. 
+
+## Section format
+
+The section file consists of individual subsections, appended after each other. The first subsection has a decompressed size of 32768 bytes, all the the following ones 24576 bytes.
+
+The end of file mark is a special `0x0000` subsection.
+
+## Subsection format
+
+Each subsection begins with a 1-bit compression `flag` and a 15-bit big endian subsection `size` value, followed by `size` bytes.
+
+header|flag|size|interpretation
+
+
+## ⚠️ WORK IN PROGRESS ⚠️
 
 The compression seems to be a variant of LZSS, similar to [HP printer firmware](https://web.archive.org/web/20201027065356/https://www.jsof-tech.com/unpacking-hp-firmware-updates-part-3/).
 
