@@ -87,3 +87,7 @@ Two example decoded blocks (taken from offset `0x003d1b18` in `chunk-05.bin` in 
 |`0054 6869 7320 7072 6f67 7261 6d20`|14 literals|`0054 6869 7320 7072 6f67 7261 6d20` ("\0 This program ")|
 |`00 0b`      |token: 3 bytes at offset -0xb=-11|`69 7320` ("is ")|
 |`66`         |1 literal|`66` ("f")|
+
+### Compression window
+
+The lookup window is limited to 13-bit offsets, thus 8192 bytes. At the beginning of the decompression it is empty, there are no lookups beyond the beginning of the window. It is extended with each uncompressed byte written to the output stream.
