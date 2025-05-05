@@ -2,7 +2,7 @@
 
 Affected models: NX mini, NX3000, NX3300, Galaxy K Zoom 
 
-This describes how the individual `chunk-0x.bin` sections in the firmware file are compressed.
+This describes how the individual `chunk-0x.bin` sections in the firmware file are compressed, and is based on the [Reverse-engineering Fujitsu M7MU RELC hardware compression](https://op-co.de/blog/posts/fujitsu_relc_compression/) blog post.
 
 ## Fujitsu RELC
 
